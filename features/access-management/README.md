@@ -38,14 +38,14 @@ Compared with the current Access management page in DELTA.
 | User count | "Currently there are N users in the system." | Not shown, the pagination already shows the total | Decided |
 | Role names | Data Viewer, Data Collector, Data Validator | Data viewer, Data collector, Data validator | Sentence case |
 | Add, edit, delete, resend | Each opens as a separate page or overlay with its own address | Invite and edit user and delete confirmation open as dialogs over the list; the list stays in place | Fewer page loads, the user keeps their place in the list |
-| Invite user dialog | Title "Add user" on the page, "Invite User" as button, field labels without a required marker, placeholder "Enter Email" | Title "Invite user", "(required)" on email and role, none on organization, email placeholder "name@organization.org" | Required fields are stated before the user submits |
+| Invite user dialog | Title "Add user" on the page, "Invite User" as button, field labels without a required marker, placeholder "Enter Email" | Title "Invite user", "(required)" on email, organization and role, email placeholder "name@organization.org" | Required fields are stated before the user submits |
 | Form errors | Email error only | Error text under each empty or invalid field (email, role), red border on the field, shown on submit and cleared when the user changes the field | Every required field gets feedback |
 | Role description | "You have selected [role]" and "A {role} is able to:" | One line under the role field: "A data collector can ..." | Shorter, same information |
-| Edit user | Email is read-only; page also shows account status, date added and added by | Email is read-only; status, date added and added by are shown as read-only lines at the top of the dialog | Decided, no backend change |
+| Edit user | Email is read-only; page also shows account status, date added and added by | Email is editable by the main admin only (hint under the field: "Only the main admin can change the email address."), read-only for other admins without the "not allowed" cursor; status, date added and added by are shown as read-only lines at the top of the dialog | The email is the sign-in, so only the main admin may change it (decided with Anders, 2026-12-09). **Backend change** |
 | Delete confirmation | "Are you sure you want to delete this user?" and "This data cannot be recovered after being deleted." | "Delete user", then "[Name] will lose access to DELTA. This cannot be undone." Buttons Cancel and "Delete user" | Names the person being deleted |
 | Messages after an action | Added: "User has been successfully added!" Saved: "Changes saved" Deleted: "User deleted successfully." Resent: "Invitation email sent successfully" | Invited: "Invitation sent to [email]." Saved: "Changes saved for [name]." Deleted: "[Name] was deleted." Resent: "Invitation sent again to [email]." | Messages name who was affected |
 | Resend invitation | Confirmation dialog "Resend invitation email" | Sent directly from the row, followed by the message above | One step instead of two |
-| Organization field | Optional, can be cleared | Optional, no "(required)" marker, choose "No organization" to clear. The list shows "-" when empty | Same rule as today, now stated on the field |
+| Organization field | Optional, can be cleared | Required, "(required)" on the label. No "No organization" choice. "Add organization" at the bottom of the list opens a small dialog: the admin types a name, it is added to Organization management and selected. Existing users without an organization show "Not set" and must pick one before saving | Records are found and validated by organization, so every user needs one (decided with Anders, 2026-12-09). **Backend change** |
 | Closing dialogs | Clicking outside the dialog does not close it (the code does not turn that on; PrimeReact default) | Same. A dialog closes only with Cancel, the close button or Escape | Now a design system rule (DESIGN.md, Dialog dismiss), so nobody loses what they typed |
 | Logo | Placeholder | DELTA Resilience logo, two-line version, 32px high, in the top bar | Brand, kept small |
 
@@ -58,7 +58,11 @@ The prototype needs two changes on the server. Everything else is front end only
 - Search: today the list reads one organization filter and one role filter. The new search box looks in name, email and organization, so the list query needs a search term.
 - Sorting: today the list is paginated on the server and has no order. Sorting applies to the whole list, so the query needs a sort column and direction.
 
-Not backend: rows per page (25, 50, 100), dialogs, messages, labels. Organization is already optional in the current invite form, and the Super admin role is not offered in the country role list.
+- Organization required on invite and on save (today optional).
+- The main admin can change another user's email (today nobody can).
+- Add organization from the invite and edit dialogs, with the same rules as Organization management.
+
+Not backend: rows per page (25, 50, 100), dialogs, messages, labels. The Super admin role is not offered in the country role list.
 
 ## Assets
 

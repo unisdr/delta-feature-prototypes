@@ -363,7 +363,7 @@ function S9({ title, onClose, onSubmit, submitLabel, destructive, alert, wide, c
         }} noValidate><div className={`modal-head`}><Ao1 slot={`title`} className={`t-section`}>{title}</Ao1><Y className={`icon-btn`} aria-label={`Close`} onPress={close}><VA1 className={`i`} aria-hidden={`true`}/></Y></div><div className={`modal-body flex flex-col gap-6`}>{children}</div><div className={`modal-foot`}>{onSubmit ? <><QComponent variant={`secondary`} onPress={close}>{`Cancel`}</QComponent><QComponent variant={destructive ? `destructive` : `primary`} type={`submit`}>{submitLabel}</QComponent></> : <QComponent variant={`primary`} onPress={close}>{closeLabel}</QComponent>}</div></form>}</P_></ES></OS>;
 }
 function C9Component({ label, value, onChange, error, help, optional, multiline, ...rest }) {
-    return <PE className={`field`} value={value} onChange={onChange} isInvalid={!!error} {...rest}><Oa className={`field-label`}>{label}{optional && <span className={`font-normal text-fg-2`}>{` (optional)`}</span>}</Oa>{multiline ? <ME className={`input w-full`} rows={3} style={{
+    return <PE className={`field`} value={value} onChange={onChange} isInvalid={!!error} {...rest}><Oa className={`field-label`}>{label}{!optional && <span className={`font-normal text-fg-2`}>{` (required)`}</span>}</Oa>{multiline ? <ME className={`input w-full`} rows={3} style={{
         height: `auto`,
         paddingTop: 6,
         paddingBottom: 6,
@@ -710,7 +710,7 @@ function Zle({ tree, item, parentId, onClose, onSave }) {
         if (!Object.keys(n).length) {
             onSave(a);
         }
-    }}><W91 label={`Belongs to`} items={u} value={a.parent} onChange={l(`parent`)} help={`The division one level up.`}/><div className={`grid grid-cols-1 gap-6 md:grid-cols-2`}><C9Component label={`Name (English)`} value={a.en} onChange={l(`en`)} error={s.en}/><C9Component label={`Name (French)`} optional value={a.fr} onChange={l(`fr`)}/></div><C9Component label={`National ID`} value={a.nationalId} onChange={l(`nationalId`)} error={s.nationalId} help={`The code your country uses for this division, for example HT0112.`}/><div className={`field`}><span className={`field-label`}>{`Boundary `}<span className={`font-normal text-fg-2`}>{`(optional)`}</span></span>{item?.geometry && !a.file && <Xle id={item.id} name={item.name}/>}<div className={`flex flex-wrap items-center gap-2`}><span className={`text-fg`}>{a.file ? a.file : a.geometry ? `Boundary file uploaded` : `No boundary file`}</span><Yx1 acceptedFileTypes={[
+    }}><W91 label={`Belongs to`} items={u} value={a.parent} onChange={l(`parent`)} help={`The division one level up.`}/><div className={`grid grid-cols-1 gap-6 md:grid-cols-2`}><C9Component label={`Name (English)`} value={a.en} onChange={l(`en`)} error={s.en}/><C9Component label={`Name (French)`} optional value={a.fr} onChange={l(`fr`)}/></div><C9Component label={`National ID`} value={a.nationalId} onChange={l(`nationalId`)} error={s.nationalId} help={`The code your country uses for this division, for example HT0112.`}/><div className={`field`}><span className={`field-label`}>{`Boundary`}</span>{item?.geometry && !a.file && <Xle id={item.id} name={item.name}/>}<div className={`flex flex-wrap items-center gap-2`}><span className={`text-fg`}>{a.file ? a.file : a.geometry ? `Boundary file uploaded` : `No boundary file`}</span><Yx1 acceptedFileTypes={[
         `.geojson`,
         `.json`
     ]} onSelect={(e)=>{
@@ -1245,7 +1245,7 @@ function Q91({ item, onClose, onSave }) {
         } else {
             setA(`Enter a name.`);
         }
-    }}><C9Component label={`Name`} value={r.name} onChange={s(`name`)} error={a} autoFocus/><div className={`grid grid-cols-1 gap-6 md:grid-cols-2`}><C9Component label={`Category`} optional value={r.category} onChange={s(`category`)}/><C9Component label={`National ID`} optional value={r.nationalId} onChange={s(`nationalId`)} help={`The code your country uses for this asset.`}/></div><div className={`field`}><span className={`field-label`} id={`asset-sectors`}>{`Sectors `}<span className={`font-normal text-fg-2`}>{`(optional)`}</span></span><BAComponent label={`Sectors`} options={sue} noun={r.sectors.length === 1 ? `sector` : `sectors`} placeholder={`Select sectors`} value={r.sectors} onChange={s(`sectors`)}/></div><C9Component label={`Notes`} optional multiline value={r.notes} onChange={s(`notes`)}/></S9>;
+    }}><C9Component label={`Name`} value={r.name} onChange={s(`name`)} error={a} autoFocus/><div className={`grid grid-cols-1 gap-6 md:grid-cols-2`}><C9Component label={`Category`} optional value={r.category} onChange={s(`category`)}/><C9Component label={`National ID`} optional value={r.nationalId} onChange={s(`nationalId`)} help={`The code your country uses for this asset.`}/></div><div className={`field`}><span className={`field-label`} id={`asset-sectors`}>{`Sectors`}</span><BAComponent label={`Sectors`} options={sue} noun={r.sectors.length === 1 ? `sector` : `sectors`} placeholder={`Select sectors`} value={r.sectors} onChange={s(`sectors`)}/></div><C9Component label={`Notes`} optional multiline value={r.notes} onChange={s(`notes`)}/></S9>;
 }
 function Uue({ notify }) {
     let [t, setT] = _.useState(cue);

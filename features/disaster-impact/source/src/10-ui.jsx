@@ -424,13 +424,13 @@ function Tj1Component({ w, children }) {
         maxWidth: w
     }} title={n}>{children}</span>;
 }
-function Nj1Component({ label, items, value, onChange, placeholder, error, required = true, noneLabel }) {
-    return <VC className={`field`} selectedKey={value} onSelectionChange={(e)=>onChange(noneLabel && e === noneLabel ? null : e)} isInvalid={!!error} isRequired={required}><Oa className={`field-label`}>{label}{required && <>{` `}<span className={`text-fg-2`}>{`(required)`}</span></>}</Oa><Y className={`select-trigger`}><GC className={`sel-value`}>{({ selectedText })=>selectedText || <span className={`text-fg-2`}>{placeholder}</span>}</GC><Ok className={`i chev`} aria-hidden={`true`}/></Y>{error && <So1 slot={`errorMessage`} className={`field-error`}>{error}</So1>}<Dg className={`pop`} offset={4}><div className={`pop-card`} style={{
+function Nj1Component({ label, items, value, onChange, placeholder, error, required = true, noneLabel, onAdd, addLabel }) {
+    return <VC className={`field`} selectedKey={value} onSelectionChange={(e)=>e === `__add` ? onAdd() : onChange(noneLabel && e === noneLabel ? null : e)} isInvalid={!!error} isRequired={required}><Oa className={`field-label`}>{label}{required && <>{` `}<span className={`text-fg-2`}>{`(required)`}</span></>}</Oa><Y className={`select-trigger`}><GC className={`sel-value`}>{({ selectedText })=>selectedText || <span className={`text-fg-2`}>{placeholder}</span>}</GC><Ok className={`i chev`} aria-hidden={`true`}/></Y>{error && <So1 slot={`errorMessage`} className={`field-error`}>{error}</So1>}<Dg className={`pop`} offset={4}><div className={`pop-card`} style={{
         minWidth: `var(--trigger-width)`
     }}><Om className={`menu-list`} aria-label={label}>{(noneLabel ? [
         noneLabel,
         ...items
-    ] : items).map((e)=><Mm key={e} id={e} textValue={e} className={`menu-item`}>{({ isSelected })=><><span className={`option-label`}>{e}</span>{isSelected && <Ek className={`i`} aria-hidden={`true`}/>}</>}</Mm>)}</Om></div></Dg></VC>;
+    ] : items).map((e)=><Mm key={e} id={e} textValue={e} className={`menu-item`}>{({ isSelected })=><><span className={`option-label`}>{e}</span>{isSelected && <Ek className={`i`} aria-hidden={`true`}/>}</>}</Mm>)}{onAdd && <Mm id={`__add`} textValue={addLabel} className={`menu-item border-t border-border-subtle`}><span className={`option-label inline-flex items-center gap-2`}><OA1 className={`i`} aria-hidden={`true`}/>{addLabel}</span></Mm>}</Om></div></Dg></VC>;
 }
 function Rj1Component({ isOpen, onClose, onInvite, user }) {
     let i = !!user;
@@ -438,6 +438,10 @@ function Rj1Component({ isOpen, onClose, onInvite, user }) {
     let [s, setS] = _.useState(user?.org ?? null);
     let [l, setL] = _.useState(user?.role ?? null);
     let [d, setD] = _.useState({});
+    let [orgs, setOrgs] = _.useState(JA);
+    let [addOrg, setAddOrg] = _.useState(false);
+    let [newOrg, setNewOrg] = _.useState(``);
+    let [newOrgErr, setNewOrgErr] = _.useState(``);
     let p = (e)=>setD((t)=>({
                 ...t,
                 [e]: undefined
@@ -458,6 +462,9 @@ function Rj1Component({ isOpen, onClose, onInvite, user }) {
         } else {
             t.email = `Enter an email address.`;
         }
+        if (!s) {
+            t.org = `Select an organization.`;
+        }
         if (!l) {
             t.role = `Select a role.`;
         }
@@ -472,7 +479,7 @@ function Rj1Component({ isOpen, onClose, onInvite, user }) {
         }
     };
     let g = qA.find((e)=>e.id === l)?.desc;
-    return <OS className={`scrim`} isOpen={isOpen} onOpenChange={(e)=>{
+    return <><OS className={`scrim`} isDismissable={false} isOpen={isOpen} onOpenChange={(e)=>{
         if (!e) {
             m();
             onClose();
@@ -483,13 +490,18 @@ function Rj1Component({ isOpen, onClose, onInvite, user }) {
         }}><dt className={`text-fg-2`}>{`Status`}</dt><dd><XA1Component tone={user.active ? `positive` : `warning`}>{user.active ? `Active` : `Invitation pending`}</XA1Component></dd><dt className={`text-fg-2`}>{`Date added`}</dt><dd className={`tnum`}>{ej(user.added)}</dd><dt className={`text-fg-2`}>{`Added by`}</dt><dd>{user.by ?? (user.id % 3 == 0 ? `System admin` : `Marie Joseph`)}</dd></dl>}<PE className={`field`} type={`email`} value={a} onChange={(e)=>{
             setA(e);
             p(`email`);
-        }} isInvalid={!!d.email} isRequired isDisabled={i}><Oa className={`field-label`}>{`Email address `}<span className={`text-fg-2`}>{`(required)`}</span></Oa><Od className={`input w-full`} placeholder={`name@organization.org`}/><Gu className={`field-error`}>{d.email}</Gu></PE><Nj1Component label={`Organization`} items={JA} value={s} onChange={(e)=>{
+        }} isInvalid={!!d.email} isRequired><Oa className={`field-label`}>{`Email address `}<span className={`text-fg-2`}>{`(required)`}</span></Oa><Od className={`input w-full`} placeholder={`name@organization.org`}/>{i && <p className={`field-help`}>{`Only the main admin can change the email address.`}</p>}<Gu className={`field-error`}>{d.email}</Gu></PE><Nj1Component label={`Organization`} items={orgs} value={s} onChange={(e)=>{
             setS(e);
             p(`org`);
-        }} placeholder={`Select an organization`} required={false} noneLabel={`No organization`}/><div className={`flex flex-col gap-2`}><Nj1Component label={`Role`} items={qA.map((e)=>e.id)} value={l} onChange={(e)=>{
+        }} placeholder={`Select an organization`} error={d.org} onAdd={()=>setAddOrg(true)} addLabel={`Add organization`}/><div className={`flex flex-col gap-2`}><Nj1Component label={`Role`} items={qA.map((e)=>e.id)} value={l} onChange={(e)=>{
             setL(e);
             p(`role`);
-        }} placeholder={`Select a role`} error={d.role}/>{g && <p className={`field-help`} aria-live={`polite`}>{`A `}{l.toLowerCase()}{` can `}{g}</p>}</div></div><div className={`modal-foot`}><QComponent variant={`secondary`} onPress={close}>{`Cancel`}</QComponent><QComponent variant={`primary`} type={`submit`}>{i ? `Save changes` : `Send invitation`}</QComponent></div></form>}</P_></ES></OS>;
+        }} placeholder={`Select a role`} error={d.role}/>{g && <p className={`field-help`} aria-live={`polite`}>{`A `}{l.toLowerCase()}{` can `}{g}</p>}</div></div><div className={`modal-foot`}><QComponent variant={`secondary`} onPress={close}>{`Cancel`}</QComponent><QComponent variant={`primary`} type={`submit`}>{i ? `Save changes` : `Send invitation`}</QComponent></div></form>}</P_></ES></OS>{addOrg && <S9 title={`Add organization`} submitLabel={`Add organization`} onClose={()=>{ setAddOrg(false); setNewOrg(``); setNewOrgErr(``); }} onSubmit={()=>{
+        const n = newOrg.trim();
+        if (!n) { setNewOrgErr(`Enter a name.`); return; }
+        if (orgs.some((o)=>o.toLowerCase() === n.toLowerCase())) { setNewOrgErr(`${n} is already in the list.`); return; }
+        JA.push(n); setOrgs([...JA]); setS(n); p(`org`); setAddOrg(false); setNewOrg(``); setNewOrgErr(``);
+    }}><C9Component label={`Name`} value={newOrg} onChange={(v)=>{ setNewOrg(v); setNewOrgErr(``); }} error={newOrgErr} autoFocus help={`It is also added to Organization management.`}/></S9>}</>;
 }
 function Ij1Component({ notify }) {
     let [t, setT] = _.useState(YA);

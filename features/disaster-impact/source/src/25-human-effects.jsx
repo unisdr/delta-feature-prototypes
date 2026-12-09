@@ -894,7 +894,7 @@ function Kle1Component({ e0, start, prevs = [], others = [], areas = [], onSave,
     let [ie, setIe] = _.useState(re.some((t)=>w(e0.dims.find((e)=>e.id === t.id))));
     return <section id={`he-editor`} className={`rounded-md border-2 border-accent bg-surface p-4 flex flex-col gap-6`} aria-labelledby={`he-ed-h`}><div className={`flex items-start justify-between gap-3`}><div><h3 id={`he-ed-h`} tabIndex={-1} className={`t-section outline-none`}>{e0._new ? `Add ${b.name.toLowerCase()}` : `Edit ${b.name.toLowerCase()}`}</h3><p className={`text-fg-2 mt-1`}>{b.help}</p></div><Y className={`icon-btn he-close`} aria-label={`Close without saving`} onPress={j}><VA1 className={`i`} aria-hidden={`true`}/></Y></div>{e0._new && prevs.length > 0 && <div className={`flex flex-wrap items-center gap-2`} role={`group`} aria-label={`Copy the setup`}><span className={`text-fg-2`}>{`Use the same groups as:`}</span>{prevs.map((e)=><QComponent key={e.id} variant={`secondary`} onPress={()=>M(e)}><Rk className={`i`} aria-hidden={`true`}/>{E7(e.cat).name}{E7(e.cat).multi ? `, ${R7(e).replace(/^As of /, ``)}` : ``}</QComponent>)}</div>}{b.asOf === `required` && <div className={`flex flex-col gap-2`} style={{
         maxWidth: 420
-    }}><OjComponent noTime label={b.asOf === `required` ? `As of (required)` : `As of (optional)`} value={o.asOf} onChange={(e)=>y({
+    }}><OjComponent noTime label={b.asOf === `required` ? `As of (required)` : `As of`} value={o.asOf} onChange={(e)=>y({
             asOf: e
         })} error={c.asOf}/>{b.asOf === `required` && <p className={`field-help`}>{`The date the figure is from. Today is filled in; change it if the source is older.`}</p>}{F && <p className={`he-warn`} role={`status`}>{`This is before the start date in step 1 (`}{Jj(start)}{`). Check the date.`}</p>}{V && !b.disp && <p className={`field-error`} role={`alert`}>{H}</p>}</div>}{b.disp && [
         `timing`,
@@ -908,7 +908,7 @@ function Kle1Component({ e0, start, prevs = [], others = [], areas = [], onSave,
                 [e]: t
             })} orientation={`horizontal`} className={`flex flex-wrap gap-x-6 gap-y-2 clear-left`} isInvalid={!!c[e]}>{C7[e].values.map((e)=><HS key={e} value={e} className={`check`}><span className={`dot`} aria-hidden={`true`}/>{e}</HS>)}</VS>{c[e] && <p className={`field-error`} role={`alert`}>{c[e]}</p>}</fieldset>)}{b.disp && <div style={{
         maxWidth: 420
-    }}><OjComponent noTime label={`As of (optional)`} value={o.asOf} onChange={(e)=>y({
+    }}><OjComponent noTime label={`As of`} value={o.asOf} onChange={(e)=>y({
             asOf: e
         })} error={c.asOf}/>{F && <p className={`he-warn mt-2`} role={`status`}>{`This is before the start date in step 1 (`}{Jj(start)}{`). Check the date.`}</p>}</div>}{b.disp && V && <p className={`field-error`} role={`alert`}>{H}</p>}<div className={`flex flex-col gap-2`}><div style={{
         width: 240

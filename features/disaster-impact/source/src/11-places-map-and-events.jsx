@@ -850,7 +850,7 @@ function OjComponent({ label, value, onChange, error, simple, noTime }) {
         width: 180
     }}><Zy1 className={`date-input`}>{(e)=><Hy segment={e} className={`date-seg`}/>}</Zy1><Y className={`icon-btn date-btn`} aria-label={`Open calendar for ${label.toLowerCase()}`}><Wk1 className={`i`} aria-hidden={`true`}/></Y></Ed><Dg className={`pop-card`} offset={4}><P_ className={`outline-none`}><Tee1 className={`cal`}><header className={`cal-head`}><Y slot={`previous`} className={`icon-btn`} aria-label={`Previous month`}><Ak className={`i`} aria-hidden={`true`}/></Y><Ao1 className={`cal-title`}/><Y slot={`next`} className={`icon-btn`} aria-label={`Next month`}><Mk className={`i`} aria-hidden={`true`}/></Y></header><Nee1 className={`cal-grid`}><Ru>{(e)=><Bu className={`cal-dow`}>{e}</Bu>}</Ru><Hu>{(e)=><Uu date={e} className={`cal-cell`}/>}</Hu></Nee1></Tee1></P_></Dg></Yy>{!simple && !noTime && <Ry className={`field`} granularity={`minute`} hourCycle={24} value={value.time ? bc(value.time) : null} onChange={(e)=>o({
             time: e ? e.toString().slice(0, 5) : ``
-        })}><Oa className={`field-label`}>{`Time (optional)`}</Oa><Ed className={`input date-group`} style={{
+        })}><Oa className={`field-label`}>{`Time`}</Oa><Ed className={`input date-group`} style={{
         width: 110
     }}><Zy1 className={`date-input`}>{(e)=><Hy segment={e} className={`date-seg`}/>}</Zy1></Ed><So1 slot={`description`} className={`field-help`}>{`24-hour, for example 14:30`}</So1></Ry>}</>}{value.prec === `month` && <><div style={{
         width: 150
@@ -3003,7 +3003,7 @@ function VjComponent({ files, onChange, hideLabel }) {
                     };
                 }
                 return e;
-            }))}><Oa className={`field-label`}><span className={`sr-only`}>{n.name}{`: `}</span>{`Title (optional)`}</Oa><Od className={`input w-full`} placeholder={`For example: Damaged bridge on Route 2`}/><So1 slot={`description`} className={`field-help`}>{`Shown instead of the file name.`}</So1></PE></li>)}</ul>}<div className={`flex flex-wrap items-center gap-3`}><Yx1 allowsMultiple onSelect={(n)=>{
+            }))}><Oa className={`field-label`}><span className={`sr-only`}>{n.name}{`: `}</span>{`Title`}</Oa><Od className={`input w-full`} placeholder={`For example: Damaged bridge on Route 2`}/><So1 slot={`description`} className={`field-help`}>{`Shown instead of the file name.`}</So1></PE></li>)}</ul>}<div className={`flex flex-wrap items-center gap-3`}><Yx1 allowsMultiple onSelect={(n)=>{
         let r = Array.from(n || []);
         setR(r.filter((e)=>e.size > Bj).map((e)=>e.name));
         let a = r.filter((e)=>e.size <= Bj);
