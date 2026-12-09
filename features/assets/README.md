@@ -38,6 +38,8 @@ Compared with the current Assets pages in DELTA.
 | Type | Is custom | Type column with Built-in or Custom | Plain language |
 | Sortable columns | None | Name, category, type | Find assets faster |
 | Closing dialogs | Clicking outside the dialog does not close it (the code does not turn that on; PrimeReact default) | Same. A dialog closes only with Cancel, the close button or Escape | Now a design system rule (DESIGN.md, Dialog dismiss), so nobody loses what they typed |
+| Sectors field | Multi-select of sector names | Design system tree select: the field shows "2 selected" and opens the sector tree in a dropdown with search and tick boxes (any level can be ticked; a parent shows a dash when something inside it is ticked). Chosen sectors are listed under the field with a remove button each | Requested by the developer on #833. Sectors are a hierarchy, so a tree is easier to scan than a long list. A dropdown, not a second dialog, because the form is already a dialog. No backend change: assets already store a list of sector IDs (sector_ids) |
+| Unit | No unit on assets | Optional Unit field (dwelling, km, m²) | Needed by Baseline data and Damages. Needs a unit column on the asset (backend) |
 
 ## Backend
 
