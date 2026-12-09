@@ -2,7 +2,7 @@
 
 For Anders. One topic per section, so you can pick one, take it to the right person and come back. Each topic has the same parts: what it is, what the prototype does now, what to explore, who to ask, and the next step.
 
-The questions for the programme department, in plain language, are in `open-questions.md`. Rules and backend work for the developer are in `README.md`. This file is the working list behind both.
+The questions for the programme department are kept outside this repo. Rules and backend work for the developer are in `README.md`. This file is the working list behind both.
 
 ## Index
 

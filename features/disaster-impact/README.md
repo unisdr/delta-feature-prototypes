@@ -360,7 +360,7 @@ Same rules as Disaster events: Add puts something into a list, Select picks from
 
 ## Open questions
 
-See `open-questions.md` for questions to the programme department and the business owner, and `topics-to-explore.md` for topics to take one at a time.
+Questions to the programme department and the business owner are kept outside this repo. Items marked **To be confirmed** wait on them. `topics-to-explore.md` has topics to take one at a time.
 
 ## Source code
 

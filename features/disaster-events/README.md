@@ -174,7 +174,7 @@ Response types, assessment types, declaration statuses and the sector tree come 
 
 ## Open questions
 
-Questions for the programme department are in `open-questions.md`. The longer working list, one topic per section, is in `topics-to-explore.md`. Those that change the build:
+Questions for the programme department are kept outside this repo. The longer working list, one topic per section, is in `topics-to-explore.md`. Those that change the build:
 
 - How a hazardous event is identified (question 1).
 - Whether a disaster event can be linked to a hazardous event that has not happened yet (question 2).

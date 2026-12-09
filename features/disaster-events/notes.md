@@ -36,7 +36,7 @@ owner: design
 
 ## Open questions
 
-Written for the programme department in `open-questions.md`. In short:
+Written for the programme department (kept outside this repo). In short:
 
 - How is a hazardous event identified in pickers and lists?
 - Can a disaster event be linked to a hazardous event that has not happened yet (forecast)?
