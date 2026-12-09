@@ -1,6 +1,6 @@
 # Disaster impact (list and add: damages, losses, human effects, non-economic losses, disruptions)
 
-Prototype of Disaster impact in DELTA (Data, Disaster impact), the new name for Disaster records. Built with the DELTA design system (React Aria + Tailwind), version 0.7.2. The list, the choice of impact type and the Add damages flow (five steps) are built. The other four impact types are not designed yet.
+Prototype of Disaster impact in DELTA (Data, Disaster impact), the new name for Disaster records. Built with the DELTA design system (React Aria + Tailwind). The list, the Add dialog, the forms for all five types of impact (damages, losses, human effects, non-economic losses, disruptions), adding several types in one go, and the record view with edit, validate and history are built.
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/disaster-impact/
 
@@ -56,7 +56,7 @@ Compared with the current damages form in DELTA (`app/frontend/damages.tsx`, `ap
 | Area | Current | Prototype | Reason |
 |---|---|---|---|
 | Steps | A disaster record form, then separate pages for damages, with one row per sector and asset | Four steps in one flow: Basic information, Observed damage (with attachments), Value, Review and save | One task from start to finish. **Backend change**: one request saves the record and all its observations |
-| Stepper | None | Same stepper as Disaster events. On phones it shows "Step 3 of 5: Value (optional)" | Same pattern as Disaster events |
+| Stepper | None | Same stepper as Disaster events. On phones it shows "Step 3 of 4: Value (optional)" | Same pattern as Disaster events |
 | Review | None | Review step with an Edit button per section and a Save or submit dialog | Same pattern as Disaster events |
 | Save as draft | A button on the record form | A button on every step before the review | Same pattern as Disaster events |
 
@@ -72,7 +72,7 @@ Three sections: Disaster event, Dates and source, Location. Shared by all types 
 | Primary data source | Text, required | Text, required | Unchanged |
 | Location | Spatial footprint, and geographic levels | Same two. Geographic levels use the same dialog as Disaster events | Same dialog everywhere |
 | Fields not in the prototype | Other data sources, field assessment conducted, assessment methodologies, local warning and local instructions, validated by, checked by, data collector, legacy data, hazard | Not included | The Figma concept does not have them. Needs a decision, see open questions |
-| Attachments | On the record form | Moved to step 4 | Same place as Disaster events |
+| Attachments | On the record form | Moved to the bottom of step 2 | No step just for attachments (decided with Anders, 2026-11-26) |
 
 ### Step 2: Observed damage
 
