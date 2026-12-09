@@ -36,3 +36,4 @@ Compared with the current menu in DELTA (`app/components/RegularMenuBar.tsx`, de
 ## Checks
 
 - Settings menu opens with the nine items in order; no errors on the page at 1440 and 375 pixels.
+- The page also shows the footer (see features/footer).
