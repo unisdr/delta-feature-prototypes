@@ -4,6 +4,8 @@ Prototype of the Sectors screen in DELTA (Settings, Sectors). Built with the DEL
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/sectors/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Show the sectors used to classify losses and damages. The list is read-only.

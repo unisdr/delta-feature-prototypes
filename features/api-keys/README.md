@@ -4,6 +4,8 @@ Prototype of the API keys screen in DELTA (Settings, API keys). Built with the D
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/api-keys/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Let administrators create and manage the keys other applications use to read and send data.

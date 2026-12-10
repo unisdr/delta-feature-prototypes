@@ -4,6 +4,8 @@ Prototype of the System settings screen in DELTA (Settings, System settings). Bu
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/system-settings/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Show how this instance of DELTA is set up and let administrators edit the instance name and language.

@@ -4,6 +4,8 @@ Prototype of the Geographic levels screen in DELTA (Settings, Geographic levels)
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/geographic-levels/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Let administrators manage the administrative divisions of the country, used to say where an event happened.

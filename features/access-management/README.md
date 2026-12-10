@@ -4,6 +4,8 @@ Prototype of the Access management screen in DELTA (Settings, Access management)
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/access-management/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Let administrators invite people to a site and set what they can do on it.

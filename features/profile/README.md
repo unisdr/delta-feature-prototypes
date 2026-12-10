@@ -4,6 +4,8 @@ Prototype of the Profile screen in DELTA (account menu, Profile). Built with the
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/profile/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Let people see their details and manage how they sign in.

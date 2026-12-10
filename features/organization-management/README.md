@@ -4,6 +4,8 @@ Prototype of the Organization management screen in DELTA (Settings, Organization
 
 Live preview: https://unisdr.github.io/delta-feature-prototypes/features/organization-management/
 
+The "Prototype only. Show the page as" role switch at the top is for previewing the page as each role. It is not part of DELTA: the role comes from the signed-in user.
+
 ## Purpose
 
 Let administrators add, edit and delete the organizations people belong to.
