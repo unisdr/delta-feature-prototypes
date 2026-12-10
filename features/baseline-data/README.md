@@ -2,6 +2,8 @@
 
 Prototype of Baseline data in DELTA (Settings, Baseline data). Built with the DELTA design system (React Aria + Tailwind). Draft: built on assumptions to be confirmed with the programme side. Spec: "DELTA Baseline data - spec" (Claude Doc).
 
+Live preview: https://unisdr.github.io/delta-feature-prototypes/features/baseline-data/
+
 ## Purpose
 
 Each asset gets a known value per unit, by year and optionally by area, with its source. Damages records use it to calculate the cost of damage, so the same asset in the same year and area always has the same value.
