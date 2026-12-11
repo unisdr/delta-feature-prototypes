@@ -44,3 +44,4 @@ owner: design
 - 2026-11-19: Backend section corrected. Search across name, email and organization, and sorting of the whole list need server changes. Earlier text said no backend changes.
 - 2026-11-19: Edit user dialog shows status, date added and added by as read-only lines. User count removed (pagination shows the total).
 - 2026-12-09: Organization required, with "Add organization" in the list; the main admin can edit another user's email; required fields marked "(required)" (design system rule).
+- 2026-12-11: "Other" added as the last organization; existing users without an organization fill it in at their next edit (no migration); role descriptions follow one pattern, "A/An [role] can ..." (Joel, #825). Dialogs never grow taller than the window (design system rule).

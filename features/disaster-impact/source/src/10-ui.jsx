@@ -236,11 +236,11 @@ const qA = [
     },
     {
         id: `Data validator`,
-        desc: `validate data.`
+        desc: `add, edit, import and validate data.`
     },
     {
         id: `Admin`,
-        desc: `manage access and country settings.`
+        desc: `do everything, including managing access and country settings.`
     }
 ];
 const JA = [
@@ -490,16 +490,16 @@ function Rj1Component({ isOpen, onClose, onInvite, user }) {
         }}><dt className={`text-fg-2`}>{`Status`}</dt><dd><XA1Component tone={user.active ? `positive` : `warning`}>{user.active ? `Active` : `Invitation pending`}</XA1Component></dd><dt className={`text-fg-2`}>{`Date added`}</dt><dd className={`tnum`}>{ej(user.added)}</dd><dt className={`text-fg-2`}>{`Added by`}</dt><dd>{user.by ?? (user.id % 3 == 0 ? `System admin` : `Marie Joseph`)}</dd></dl>}<PE className={`field`} type={`email`} value={a} onChange={(e)=>{
             setA(e);
             p(`email`);
-        }} isInvalid={!!d.email} isRequired><Oa className={`field-label`}>{`Email address `}<span className={`text-fg-2`}>{`(required)`}</span></Oa><Od className={`input w-full`} placeholder={`name@organization.org`}/>{i && <p className={`field-help`}>{`Only the main admin can change the email address.`}</p>}<Gu className={`field-error`}>{d.email}</Gu></PE><Nj1Component label={`Organization`} items={orgs} value={s} onChange={(e)=>{
+        }} isInvalid={!!d.email} isRequired><Oa className={`field-label`}>{`Email address `}<span className={`text-fg-2`}>{`(required)`}</span></Oa><Od className={`input w-full`} placeholder={`name@organization.org`}/>{i && <p className={`field-help`}>{`Only the main admin can change the email address.`}</p>}<Gu className={`field-error`}>{d.email}</Gu></PE><Nj1Component label={`Organization`} items={[...orgs, `Other`]} value={s} onChange={(e)=>{
             setS(e);
             p(`org`);
         }} placeholder={`Select an organization`} error={d.org} onAdd={()=>setAddOrg(true)} addLabel={`Add organization`}/><div className={`flex flex-col gap-2`}><Nj1Component label={`Role`} items={qA.map((e)=>e.id)} value={l} onChange={(e)=>{
             setL(e);
             p(`role`);
-        }} placeholder={`Select a role`} error={d.role}/>{g && <p className={`field-help`} aria-live={`polite`}>{`A `}{l.toLowerCase()}{` can `}{g}</p>}</div></div><div className={`modal-foot`}><QComponent variant={`secondary`} onPress={close}>{`Cancel`}</QComponent><QComponent variant={`primary`} type={`submit`}>{i ? `Save changes` : `Send invitation`}</QComponent></div></form>}</P_></ES></OS>{addOrg && <S9 title={`Add organization`} submitLabel={`Add organization`} onClose={()=>{ setAddOrg(false); setNewOrg(``); setNewOrgErr(``); }} onSubmit={()=>{
+        }} placeholder={`Select a role`} error={d.role}/>{g && <p className={`field-help`} aria-live={`polite`}>{/^[aeiou]/i.test(l) ? `An ` : `A `}{l.toLowerCase()}{` can `}{g}</p>}</div></div><div className={`modal-foot`}><QComponent variant={`secondary`} onPress={close}>{`Cancel`}</QComponent><QComponent variant={`primary`} type={`submit`}>{i ? `Save changes` : `Send invitation`}</QComponent></div></form>}</P_></ES></OS>{addOrg && <S9 title={`Add organization`} submitLabel={`Add organization`} onClose={()=>{ setAddOrg(false); setNewOrg(``); setNewOrgErr(``); }} onSubmit={()=>{
         const n = newOrg.trim();
         if (!n) { setNewOrgErr(`Enter a name.`); return; }
-        if (orgs.some((o)=>o.toLowerCase() === n.toLowerCase())) { setNewOrgErr(`${n} is already in the list.`); return; }
+        if ([...orgs, `Other`].some((o)=>o.toLowerCase() === n.toLowerCase())) { setNewOrgErr(`${n} is already in the list.`); return; }
         JA.push(n); setOrgs([...JA]); setS(n); p(`org`); setAddOrg(false); setNewOrg(``); setNewOrgErr(``);
     }}><C9Component label={`Name`} value={newOrg} onChange={(v)=>{ setNewOrg(v); setNewOrgErr(``); }} error={newOrgErr} autoFocus help={`It is also added to Organization management.`}/></S9>}</>;
 }
